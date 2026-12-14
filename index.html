@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIRE STEREO</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Motor gráfico -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+</head>
+<body>
+
+    <div id="visualizer"></div>
+
+    <div class="interface">
+
+        <header>
+            <div class="logo">
+                <span>✦</span> FIRE STEREO
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                <span id="statusText">WAITING FOR AUDIO</span>
+            </div>
+        </header>
+
+        <div class="channel left-channel">
+            <span class="channel-letter">L</span>
+            <span>LEFT CHANNEL</span>
+        </div>
+
+        <div class="channel right-channel">
+            <span>RIGHT CHANNEL</span>
+            <span class="channel-letter">R</span>
+        </div>
+
+        <div class="center-title">
+            <span class="eyebrow">STEREO AUDIO VISUALIZER</span>
+            <h1>FIRE<br><em>STEREO</em></h1>
+            <p>Two channels. One fire.</p>
+        </div>
+
+        <div class="bottom-panel">
+
+            <div class="track">
+                <div class="music-icon">♫</div>
+                <div>
+                    <strong>rola.mp3</strong>
+                    <small>LOCAL AUDIO</small>
+                </div>
+            </div>
+
+            <div class="player-controls">
+
+                <button id="playBtn" aria-label="Reproducir">
+                    <span id="playIcon">▶</span>
+                </button>
+
+                <div class="timeline">
+                    <div class="time">
+                        <span id="currentTime">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+
+                    <input
+                        id="seek"
+                        type="range"
+                        min="0"
+                        max="1000"
+                        value="0"
+                    >
+                </div>
+
+                <div class="volume">
+                    <span>VOL</span>
+                    <input
+                        id="volume"
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value="0.8"
+                    >
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="bottom-caption">
+            LISTEN TO THE FIRE · FEEL THE FREQUENCY
+        </div>
+
+    </div>
+
+    <audio id="audio" src="rola.mp3" preload="metadata"></audio>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
